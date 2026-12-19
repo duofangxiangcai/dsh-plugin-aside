@@ -1,0 +1,20 @@
+# dsh-plugin-aside bundle patch
+#
+# Installs one Host plugin row. The Host half serves the loopback route used by
+# the right-sidebar panel (`./lib/client.js`, declared through `dsh.client`);
+# the client half registers the panel tab type, its guide entry and the
+# session-header "旁问" button.
+- insert:
+    - id: aside
+      name: 'dsh-plugin-aside'
+      config:
+        # ctx.subagents provider used to fork the current conversation context.
+        provider: fork
+        # Loopback route prefix consumed by the panel (POST <routePath>/ask).
+        routePath: /aside
+        # Longest accepted side question, in characters.
+        maxQuestionChars: 4000
+        # Budget for the in-flight turn snapshot attached to a question.
+        maxInFlightChars: 6000
+        # Attach the visible part of a still-running turn (stream + completed steps).
+        includeInFlight: true

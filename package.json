@@ -1,0 +1,69 @@
+{
+  "name": "dsh-plugin-aside",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 插件：右侧边栏「旁路问答」面板——向继承当前主对话上下文的旁路子代理提问，答案不进入主对话、不打断主 agent。",
+  "type": "module",
+  "license": "MIT",
+  "author": "luopengcheng",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duofangxiangcai/dsh-plugin-aside.git"
+  },
+  "homepage": "https://github.com/duofangxiangcai/dsh-plugin-aside#readme",
+  "bugs": {
+    "url": "https://github.com/duofangxiangcai/dsh-plugin-aside/issues"
+  },
+  "icon": "./icon.svg",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "plugin",
+    "subagent",
+    "aside",
+    "side-question",
+    "sidekick"
+  ],
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24",
+    "dsh": ">=0.2.1-rc.3 <0.3.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check index.js && node --check lib/core.js && node --check lib/client.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-subagent"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Aside Panel (旁路问答)",
+    "description": "Right-sidebar panel that asks a forked, read-only subagent a side question with the full conversation as context. Answers never enter the main chat and the main agent keeps working."
+  }
+}
